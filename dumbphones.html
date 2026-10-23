@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sortable comparison of dumbphones, minimal phones and locked-down smartphones by call audio (HD Voice, EVS), texting, battery life and apps, with Android and iPhone lockdown guides.">
+<title>Dumbphone Shortlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: full-bleed spec sheet. Short intro, one wide sortable table (all columns sortable, sticky phone column), detail sheet for the selected phone, then a smartphone-lockdown comparison and explainer notes. */
+:root {
+  --bg: #eef1f3;
+  --surface: #ffffff;
+  --sunken: #f4f6f8;
+  --ink: #141920;
+  --muted: #576170;
+  --line: #d6dce3;
+  --accent: #2c46d4;
+  --accent-soft: #e3e8fd;
+  --yes: #1d7a4a;
+  --no: #b23a31;
+  --part: #a8640f;
+  --unk: #7d8693;
+  --pend: #6b56c9;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #161a21; --sunken: #1b2028; --ink: #e6e9ef; --muted: #939cab;
+    --line: #2a313c; --accent: #94a6ff; --accent-soft: #232c52;
+    --yes: #5cc98f; --no: #ef7d73; --part: #e6a94a; --unk: #7d8696; --pend: #b3a4ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161a21; --sunken: #1b2028; --ink: #e6e9ef; --muted: #939cab;
+  --line: #2a313c; --accent: #94a6ff; --accent-soft: #232c52;
+  --yes: #5cc98f; --no: #ef7d73; --part: #e6a94a; --unk: #7d8696; --pend: #b3a4ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.page { padding-block: 32px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 32px; }
+.page > * { width: min(100%, 1240px); justify-self: start; min-width: 0; }
+.page > .full { width: 100%; }
+.narrow { max-width: 1000px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; }
+h2 { font-size: 22px; font-weight: 700; font-stretch: 105%; }
+h3 { font-size: 26px; font-weight: 800; font-stretch: 106%; line-height: 1.15; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+button, select, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 12px; }
+.lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+section { display: grid; gap: 14px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 8px 20px; }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+td { min-width: 96px; }
+thead th { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--sunken); position: sticky; top: 0; }
+thead tr.group th { color: var(--ink); font-size: 11px; border-bottom: 0; padding-bottom: 0; }
+.g { border-left: 1px solid var(--line); }
+thead button.sort { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+thead button.sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+thead button.sort[aria-pressed="true"] { color: var(--accent); }
+tbody tr { cursor: pointer; }
+tbody tr:hover > * { background: var(--sunken); }
+tbody tr.sel > * { background: var(--accent-soft); }
+tbody tr:last-child > * { border-bottom: 0; }
+.sticky { position: sticky; left: 0; z-index: 2; background: var(--surface); border-right: 1px solid var(--line); min-width: 230px; }
+thead .sticky { z-index: 3; background: var(--sunken); }
+.phcell { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; }
+.thumb { width: 44px; height: 58px; border-radius: 6px; background: var(--sunken); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.thumb svg { width: 30px; height: 46px; }
+.ph { font-family: var(--display); font-weight: 700; font-size: 14px; line-height: 1.25; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.ph:hover { color: var(--accent); text-decoration-color: currentColor; }
+.ph::after { content: " ↗"; font-size: 11px; color: var(--muted); }
+.ph:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.more { all: unset; cursor: pointer; display: inline-block; margin-top: 4px; font-size: 11.5px; color: var(--accent); }
+.more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.tag { display: inline-block; margin-top: 4px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: var(--accent); color: var(--surface); }
+.tag.out { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.tag.consider { background: var(--sunken); color: var(--ink); border: 1px solid var(--line); }
+.num { font-family: var(--display); font-weight: 700; font-size: 15px; }
+.v { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 600; }
+.v::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.v.y { color: var(--yes); } .v.y::before { background: var(--yes); }
+.v.n { color: var(--no); } .v.n::before { border: 1.5px solid var(--no); }
+.v.p { color: var(--part); } .v.p::before { background: linear-gradient(90deg, var(--part) 50%, transparent 50%); border: 1.5px solid var(--part); }
+.v.u { color: var(--unk); font-weight: 400; } .v.u::before { border: 1.5px dashed var(--unk); }
+.v.q { color: var(--pend); font-weight: 400; font-style: italic; } .v.q::before { border: 1.5px dotted var(--pend); }
+.num.est { color: var(--muted); font-style: italic; }
+.estlbl { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--part); border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; vertical-align: 2px; }
+.note { display: none; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; min-width: 110px; }
+.txt { font-size: 12.5px; line-height: 1.35; display: block; min-width: 120px; }
+.dot { display: inline-flex; align-items: center; gap: 5px; }
+.dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
+
+/* Filters */
+.searchbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; flex: 1; justify-content: flex-start; min-width: 0; }
+[hidden] { display: none !important; }
+.searchbar input { width: min(100%, 360px); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 14px; }
+.clear { all: unset; cursor: pointer; font-size: 13px; color: var(--accent); padding: 4px 6px; border-radius: 4px; }
+.clear:hover { background: var(--accent-soft); }
+.clear:focus-visible { outline: 2px solid var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+tr.filters th { padding: 6px 8px; background: var(--sunken); text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 400; }
+tr.filters input, tr.filters select { width: 100%; min-width: 80px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-size: 12px; color: var(--ink); }
+tr.filters .active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.colbtn { padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 14px; }
+.colbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.colpanel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+.colpanel-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.colgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 20px; }
+.colgroups fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; min-width: 0; align-content: start; }
+.colgroups legend { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; padding: 0; }
+.colgroups label { display: flex; gap: 6px; align-items: center; font-size: 13.5px; cursor: pointer; }
+
+/* Table + detail sidebar */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.split.open { grid-template-columns: minmax(0, 1fr) 380px; }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: grid; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; min-width: 0; }
+.sheet-main { padding: 20px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.sheet-side { padding: 20px; display: grid; gap: 18px; align-content: start; border-top: 1px solid var(--line); background: var(--sunken); border-radius: 0 0 8px 8px; min-width: 0; }
+.close { all: unset; cursor: pointer; margin-left: auto; font-size: 20px; line-height: 1; color: var(--muted); padding: 2px 6px; border-radius: 4px; }
+.close:hover { color: var(--ink); background: var(--sunken); }
+.close:focus-visible { outline: 2px solid var(--accent); }
+.sheet h3 { font-size: 22px; }
+.sheet .verdict { font-size: 15px; }
+@media (max-width: 1000px) {
+  .split.open { grid-template-columns: minmax(0, 1fr); }
+  .sheet { position: static; max-height: none; }
+}
+.sheet-top { display: flex; gap: 16px; align-items: flex-start; }
+.sheet-top .thumb { width: 72px; height: 96px; }
+.sheet-top .thumb svg { width: 46px; height: 72px; }
+.verdict { font-size: 16px; max-width: 70ch; }
+.side-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 600; display: block; }
+ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+textarea { width: 100%; min-height: 110px; resize: vertical; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 14px; }
+.small { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13.5px; }
+.sources a { overflow-wrap: anywhere; }
+.notes { display: grid; gap: 10px; max-width: 90ch; font-size: 14px; color: var(--muted); }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.notes strong { color: var(--ink); }
+td.has-tip { cursor: help; }
+td.has-tip > :first-child { text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+td .num { white-space: nowrap; }
+#tip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; border-radius: 6px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.2); pointer-events: none; }
+#tip[hidden] { display: none; }
+.guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.guide { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.guide h3 { font-size: 18px; font-weight: 800; }
+.guide ol { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 14px; line-height: 1.45; }
+.guide code { font-family: var(--mono); font-size: 11.5px; background: var(--sunken); border: 1px solid var(--line); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+.h-sub { font-size: 17px; font-weight: 700; }
+footer { font-size: 13px; color: var(--muted); max-width: 90ch; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="narrow">
+    <div class="eyebrow">Minimal &amp; basic phones · US buyer · updated 23 Oct 2026</div>
+    <h1>Dumbphone Shortlist</h1>
+  </header>
+
+  <section aria-label="Phones" class="full">
+    <div class="sec-head">
+      <div class="searchbar">
+        <button type="button" id="clear-filters" class="clear" hidden>Clear filters</button>
+        <button type="button" id="col-toggle" class="colbtn" aria-expanded="false" aria-controls="colpanel">Columns</button>
+        <span class="hint" id="count"></span>
+      </div>
+    </div>
+    <div class="colpanel" id="colpanel" hidden></div>
+    <div class="split" id="split">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr class="group" id="ghead"></tr>
+            <tr id="thead"></tr>
+            <tr id="fhead" class="filters"></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <aside class="sheet" id="sheet" aria-label="Phone details" hidden></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="lock-h">
+    <div class="sec-head">
+      <h2 id="lock-h">Or lock down a smartphone</h2>
+      <span class="hint">Three step-by-step setups, then every method compared.</span>
+    </div>
+    <div class="guides">
+      <article class="guide">
+        <div class="eyebrow">Android · undo needs a computer</div>
+        <h3>Android: device-owner lockdown</h3>
+        <p class="hint">Works on most Android phones, Pixels included (some Samsung phones refuse a device owner). Hides the browser and blocks new apps with the free, open-source OwnDroid.</p>
+        <ol>
+          <li>Back up, then remove every account (Settings &gt; Passwords &amp; accounts) and any extra users, work profile or private space. A device owner can't be set while any exist; a freshly reset phone is easiest.</li>
+          <li>Install the apps you'll keep (Signal, Google Messages, Google Maps, a music app, OpenBubbles for iMessage) and uninstall the rest, including other app stores and on-device ADB tools like LADB or Shizuku.</li>
+          <li>Install OwnDroid (IzzyOnDroid or GitHub). Turn on Developer options &gt; USB debugging, connect a computer and run <code>adb shell dpm set-device-owner com.bintianqi.owndroid/.Receiver</code></li>
+          <li>Sign back in to your Google account.</li>
+          <li>In OwnDroid, hide Chrome, any other browser and the Google app (it has its own browser). Turn on the user restrictions for installing apps, unknown sources, factory reset and adding users. Leave debugging allowed: it's your way back.</li>
+          <li>Hide OwnDroid too, so undoing it needs a computer. First check that <code>adb shell pm unhide com.bintianqi.owndroid</code> brings it back.</li>
+          <li>Turn off link previews in Signal, and skip apps with built-in browsers.</li>
+          <li>Monthly: blocking installs also blocks app updates. From the computer, unhide OwnDroid, lift the install restriction, update apps, then restore it. System updates still install.</li>
+        </ol>
+      </article>
+      <article class="guide">
+        <div class="eyebrow">iPhone · undo needs the passcode</div>
+        <h3>iPhone: Screen Time, no computer</h3>
+        <p class="hint">Built in and quick. As strong as whoever holds the passcode. Menu names vary slightly between iOS versions.</p>
+        <ol>
+          <li>Install the apps you'll keep and delete the rest, especially apps with built-in browsers.</li>
+          <li>Settings &gt; Screen Time &gt; Content &amp; Privacy Restrictions: turn it on.</li>
+          <li>Allowed Apps &amp; Features: turn off Safari.</li>
+          <li>App Store, Media, Web &amp; Games &gt; Web Content: choose Allowed Websites and delete every site on the list. This also blocks web pages inside other apps.</li>
+          <li>App Installations &amp; Purchases &gt; Installing Apps: Don't Allow. Under Allow Changes, set Passcode Changes and Account Changes to Don't Allow.</li>
+          <li>Settings &gt; Screen Time &gt; Lock Screen Time Settings: have someone else type the passcode. When asked for an Apple Account for passcode recovery, tap Cancel, or you could reset it yourself.</li>
+          <li>Monthly: have the passcode holder allow installs for a few minutes so apps can update.</li>
+        </ol>
+      </article>
+      <article class="guide">
+        <div class="eyebrow">iPhone · undo needs your computer</div>
+        <h3>iPhone: supervision profile</h3>
+        <p class="hint">Hardest iPhone setup to undo. Needs a Mac with Apple Configurator (free) or a Windows PC with iMazing (paid). Erases the phone.</p>
+        <ol>
+          <li>Back up the phone and turn off Find My.</li>
+          <li>Supervise the phone (Apple Configurator: Prepare, with Supervise devices checked). This erases it.</li>
+          <li>Set the phone up and install the apps you'll keep.</li>
+          <li>Make a profile (File &gt; New Profile). Under Restrictions, turn off Safari, installing apps, Erase All Content and Settings, and installing configuration profiles.</li>
+          <li>Add a Content Filter set to specific websites only, with an empty list. In General, set the profile's removal security to Never.</li>
+          <li>Install the profile on the phone.</li>
+          <li>To update apps or undo it, reconnect to that computer and remove the profile. The only other way out is restoring the phone with a computer, which erases it.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="sec-head">
+      <h3 class="h-sub">Every lockdown method</h3>
+      <span class="hint">Sortable. Hover a method for how it works.</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="lhead"></tr></thead>
+        <tbody id="lbody"></tbody>
+      </table>
+    </div>
+    <p class="hint">Removing the browser doesn't stop other apps from showing web pages inside themselves, so the apps you keep matter as much as the browser. On iPhone, the Screen Time or profile web filter covers those pages too.</p>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">Reading the specs</h2>
+    <ul>
+      <li><strong>Call quality.</strong> Narrowband calls carry about 3.5 kHz of sound; HD Voice (AMR-WB) about 7 kHz; EVS up to 20 kHz in its super-wideband and fullband modes. Most EVS results are narrowband/wideband only, which sounds about like HD Voice; only the Samsung-based phones (Wisephone II, Balance's US twin) list super-wideband. All of these switch on automatically over VoLTE, 5G or Wi-Fi calling when both phones support them, and they use no data.</li>
+      <li><strong>Where EVS results come from.</strong> FCC hearing-aid (HAC) test reports list the codecs each phone was tested with. Phones without an HAC report in their FCC filing show "Not found."</li>
+      <li><strong>Battery.</strong> Standby and talk hours are manufacturer ratings unless the hover note says they were measured; "Estimated" figures are worked out from the chip, OS, radio and owner reports. Capacity alone says little, because the radio, chip and OS decide how fast it drains.</li>
+      <li><strong>Locked-down smartphones.</strong> The Pixel 6a and iPhone SE rows assume the matching lockdown guide below, with only the apps you need kept.</li>
+      <li><strong>Data plans.</strong> Calls and texts work on talk-and-text plans, but the phone must be approved for VoLTE on the carrier's network. Dictation, maps, Signal and iMessage bridges need data.</li>
+      <li><strong>Carrier-sold phones.</strong> The TCL Flip 4 5G, Sonim XP3plus 5G and Iris Easy Flip 2 are only sold carrier-locked in the US but can be unlocked after the carrier's waiting period. Phones that can never leave their service (Jitterbug Flip3, dumb.co Dumbphone 2) are left out.</li>
+      <li><strong>Older phones.</strong> Discontinued phones link to eBay listings. T-Mobile shut down its 2G network on Aug 3, 2026 (AT&amp;T in 2017, Verizon in 2020), so every phone now needs VoLTE plus carrier certification. That rules out the 2G/3G icons (original Nokia 3310, Motorola Razr V3, BlackBerry Curve/Bold/Classic/Passport, Nokia 3310 3G, iPhone 4/4s) and phones with no US VoLTE certification (Nokia 8110 4G and 8000 4G, Punkt MP01, Mudita Pure).</li>
+    </ul>
+  </section>
+
+  <footer>Specs are from manufacturer pages and manuals, carrier spec sheets, FCC filings (fccid.io), Phone Scoop, PauseGadget and owner forums, gathered in October 2026; each phone's sources are in its detail panel. Your status tags and notes are saved in this browser only.</footer>
+</div>
+
+<script>
+const y = (t = "") => ["y", t], n = (t = "") => ["n", t], p = (t = "") => ["p", t], u = (t = "") => ["u", t], q = (t = "") => ["q", t];
+
+const ebay = q => "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(q);
+const OLD_HD = ["HD Voice is automatic over VoLTE on the carrier the phone was certified for. Ask the carrier to confirm VoLTE (sometimes called Advanced Calling or HD Voice) is on for the line.", "Older phones are often only VoLTE-certified on their original carrier; check the IMEI before buying."];
+const PHONES = [
+  { id: "sonimxp3", name: "Sonim XP3plus (4G, XP3900)", type: "flip", typeLabel: "Rugged flip", price: 99, priceText: "$70–150 used / new old stock", status: "Discontinued · 2021",
+    unlocked: p("Carrier-sold; unlock status varies"), networks: "AT&T, T-Mobile, Verizon (each sold it)",
+    os: "Android 11 Go (AOSP)", chip: "Qualcomm Snapdragon (662 or 600; sources conflict)", mah: 2300, swap: y(), standby: 310, standbyNote: "AT&T rating; Phone Scoop: 440 h", talk: 20, real: "",
+    volte: y(), hd: y(), evs: y("NB/WB, per FCC"), vonr: n("4G only"), wifi: p("Tested in FCC report"), hac: "M4/T4",
+    keyboard: "Keypad", t9: y("KT9 + next-word prediction"), dict: n("Voice commands only"), group: y(), rcs: u("Not documented"),
+    signal: n(), imessage: n(), maps: n(), music: y(), bt: y("5.0"), jack: y(), camera: 8, cameraText: "Or non-camera version",
+    browser: y(), appstore: n(), social: y(),
+    sensor: 4,
+    sensorEst: "Typical sensor class for an 8 MP budget camera; the maker publishes megapixels only.",
+    verdict: "The best older all-rounder: rugged, loud, EVS and HD Voice, a big swappable battery rated 20 h talk, and it was sold by all three carriers. Its Android 11 base is likely out of updates.",
+    hdSteps: OLD_HD,
+    sources: [["FCC filing (codecs)", "https://fccid.io/WYPP14303"], ["Phone Scoop specs", "https://www.phonescoop.com/phones/phone.php?p=6496"], ["AT&T listing", "https://att.com/buy/phones/sonim-xp3plus.html"]] },
+
+  { id: "duraxv", name: "Kyocera DuraXV Extreme+", type: "flip", typeLabel: "Rugged flip", price: 105, priceText: "~$105 used ($250 list)", status: "Discontinued · 2022",
+    unlocked: p("Verizon model; uncertified elsewhere"), networks: "Verizon (DuraXE Epic twin: AT&T/FirstNet)",
+    os: "AOSP Android 10", chip: "MediaTek Helio A22 (MT6761)", mah: 1770, swap: y(), standby: 439, talk: 9.5, real: "",
+    volte: y(), hd: y(), evs: n("AMR only, per FCC"), vonr: n("4G only"), wifi: y(), hac: "M4/T4",
+    keyboard: "Keypad", t9: y("Predictive (XT9)"), dict: n("Voice commands only"), group: y(), rcs: u("Not mentioned"),
+    signal: n(), imessage: n(), maps: n("None listed"), music: y(), bt: y("5.1"), jack: y(), camera: 5, cameraText: "Or non-camera version",
+    browser: y(), appstore: n(), social: y(),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "The loudest US flip (100 dB+ dual speakers, dual-mic noise cancellation) with HD Voice and Wi-Fi calling, but AMR only (no EVS), Verizon only, and its last update was November 2024.",
+    hdSteps: OLD_HD,
+    sources: [["Verizon: DuraXV Extreme+", "https://www.verizon.com/basic-phones/kyocera-duraxv-extreme-plus-prepaid"], ["FCC filing (codecs)", "https://fccid.io/V65E4811"]] },
+
+  { id: "nokia2780", name: "Nokia 2780 Flip", type: "flip", typeLabel: "Flip", price: 60, priceText: "~$40–80 used ($100 new)", status: "Discontinued · 2022",
+    unlocked: y(), networks: "AT&T, T-Mobile, Verizon (incl. band 71)",
+    os: "KaiOS 3.1", chip: "Qualcomm Snapdragon 215", mah: 1450, swap: y(), standby: 432, talk: 3.4, real: "2 days heavy, 5–6 days light (owners)",
+    volte: y(), hd: y(), evs: y("NB/WB, per FCC"), vonr: n("4G only"), wifi: u(), hac: "M4/T4",
+    keyboard: "Keypad", t9: y("Predictive"), dict: n("Google Assistant texting removed"), group: u(), rcs: u(),
+    signal: n(), imessage: n(), maps: p("Google Maps; transit not confirmed"), music: y(), bt: y("4.2"), jack: y(), camera: 5,
+    browser: y(), appstore: y("KaiStore"), social: p("YouTube"),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "The default US dumbphone: cheap, EVS and HD Voice on all three carriers, T9 and 432 h standby. LTE talk time is only 3.4 h, and it has a KaiOS browser.",
+    hdSteps: OLD_HD,
+    sources: [["FCC HAC report (codecs)", "https://fccid.io/pdf.php?id=6144895"], ["Phone Scoop specs", "https://a0.phonescoop.com/phones/phone.php?p=6955"]] },
+
+  { id: "cats22", name: "Cat S22 Flip", type: "flip", typeLabel: "Rugged flip + touch", price: 75, priceText: "~$50–100 used", status: "Discontinued · 2021",
+    unlocked: p("T-Mobile exclusive"), networks: "T-Mobile",
+    os: "Android 11 Go", chip: "Qualcomm Snapdragon 215", mah: 2000, swap: y(), standby: 312, talk: 12, real: "",
+    volte: y(), hd: y(), evs: y("NB/WB/SWB, per FCC"), vonr: n("4G only"), wifi: p("Tested in FCC report"), hac: "Not found",
+    keyboard: "Keypad + touchscreen", t9: y("Kika T9 predictive (owner report)"), dict: p("Android voice typing, likely"), group: u(), rcs: u(),
+    signal: p("Play Store"), imessage: p("Android; OpenBubbles possible"), maps: p("Google Maps via Play Store"), music: y(), bt: y("4.2"), jack: y(), camera: 5,
+    browser: y(), appstore: y("Google Play"), social: n("Not blocked"),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "The only flip here with EVS super-wideband in its FCC test, plus 312 h standby and 12 h talk. It's a full Android Go phone with the Play Store, stuck on Android 11, and its maker is defunct.",
+    hdSteps: OLD_HD,
+    sources: [["FCC filing (codecs)", "https://fccid.io/ZL5S22F"], ["FCC HAC report", "https://fccid.io/pdf.php?id=5291547"]] },
+
+  { id: "keyone", name: "BlackBerry KEYone", type: "qwerty", typeLabel: "QWERTY slab", price: 100, priceText: "~$60–150 used", status: "Discontinued · 2017",
+    unlocked: p("AT&T-listed; no bands 66/71"), networks: "AT&T (on post-3G list); T-Mobile owner reports; Verizon uncertified",
+    os: "Android 8.1", chip: "Qualcomm Snapdragon 625", mah: 3505, swap: n(), standby: 468, talk: 29, real: "2–2.5 days (TrustedReviews)",
+    volte: p("Build-dependent"), hd: y("'HD Voice capable' (AT&T)"), evs: u("FCC report tested 3G AMR only"), vonr: n(), wifi: p("Build-dependent"), hac: "M4/T3",
+    keyboard: "Physical QWERTY", t9: n("QWERTY"), dict: p("Android voice typing"), group: u(), rcs: p("Google Messages, likely"),
+    signal: p("Old Android; app support ending"), imessage: p("Android; OpenBubbles possible"), maps: y("Google Maps"), music: y(), bt: y(), jack: y(), camera: 12,
+    browser: y(), appstore: y("Google Play"), social: n("Not blocked"),
+    standbyEst: null,
+    talkEst: null,
+    standbyNote: "AT&T rating (19.5 days)",
+    talkNote: "AT&T rating",
+    sensor: 2.3,
+    sensorNote: "Sony IMX378 \u00b7 1.55 \u00b5m \u00b7 f/2.0",
+    verdict: "Legendary keyboard and multi-day battery, but no security patches since about 2020, missing T-Mobile's newer bands, and a full smartphone underneath.",
+    hdSteps: OLD_HD,
+    sources: [["eBay listings", ebay("BlackBerry KEYone")], ["AT&T specs (ratings, HD Voice)", "https://www.att.com/cellphones/blackberry/keyone.html"], ["GSMArena specs (sensor)", "https://www.gsmarena.com/blackberry_keyone-8508.php"]] },
+
+  { id: "titanpocket", name: "Unihertz Titan Pocket", type: "qwerty", typeLabel: "QWERTY slab", price: 290, priceText: "$290 new (sold out); used varies", status: "Discontinued · 2021",
+    unlocked: y(), networks: "T-Mobile; Verizon uncertified (activate SIM in another phone first); not AT&T",
+    os: "Android 11", chip: "MediaTek Helio P70", mah: 4000, swap: n(), standby: 330, talk: 23, real: "",
+    volte: p("T-Mobile; Verizon workaround"), hd: u(), evs: u(), vonr: n(), wifi: u(), hac: "Not found",
+    keyboard: "Physical QWERTY", t9: n("QWERTY"), dict: p("Android voice typing"), group: p("Manual: MMS to contact groups"), rcs: p("Google Messages, likely"),
+    signal: y("Play Store"), imessage: p("Android; OpenBubbles possible"), maps: y("Google Maps"), music: y(), bt: y(), jack: y(), camera: 16,
+    browser: y(), appstore: y("Google Play"), social: n("Not blocked"),
+    standbyEst: "Helio P70 (12nm) with Google services at ~12 mA; 4,000 mAh.",
+    talkEst: "~170 mA, typical of Helio P70 phones over VoLTE.",
+    sensor: 3.1,
+    sensorEst: "16 MP, model unpublished; 1/3.1\" if it's the common Samsung S5K3P9.",
+    verdict: "A modern BlackBerry substitute with a 4,000 mAh battery, but a full Android phone with no AT&T support and an end-of-life OS.",
+    hdSteps: OLD_HD,
+    sources: [["eBay listings", ebay("Unihertz Titan Pocket")]] },
+
+  { id: "light2", name: "Light Phone II", type: "eink", typeLabel: "E Ink touchscreen", price: 299, priceText: "$299 new (used for less)", status: "Discontinued · 2019",
+    unlocked: y(), networks: "AT&T, T-Mobile, Verizon SIMs supported",
+    os: "LightOS (Android 8.1 base)", chip: "Qualcomm Snapdragon 210", mah: 950, swap: n(), standby: 168, standbyNote: "~7 days", talk: 2, real: "",
+    volte: y(), hd: y("AMR-WB over VoLTE and Wi-Fi, per FCC"), evs: n("Not in FCC codec test (AMR only)"), vonr: n(), wifi: y("Added in 2022 update"), hac: "Not found",
+    keyboard: "Touch keyboard (E Ink)", t9: n("Hard to type on"), dict: y("Needs data"), group: p("Group texts work; can't show images"), rcs: n(),
+    signal: n(), imessage: n(), maps: p("Directions tool"), music: y("Music + podcasts"), bt: y("4.2"), jack: y(), camera: 0, cameraText: "None",
+    browser: n(), appstore: n(), social: y(),
+    sensor: 0,
+    verdict: "The minimalist icon and still updated, on all three carriers, but the battery is tiny (about 2 h talk) and E Ink touch typing is slow.",
+    hdSteps: OLD_HD,
+    sources: [["MobileRead wiki: Light Phone II", "https://wiki.mobileread.com/wiki/Litephone_2"]] },
+
+  { id: "cadence", name: "Kyocera Cadence LTE", type: "flip", typeLabel: "Flip", price: 45, priceText: "~$30–60 used", status: "Discontinued · 2017",
+    unlocked: p("Verizon only"), networks: "Verizon only (bands 4/13)",
+    os: "Proprietary", chip: "Qualcomm Snapdragon 210", mah: 1430, swap: y(), standby: 391, talk: 7.2, real: "",
+    volte: y(), hd: y("AMR-WB"), evs: n("AMR only, per FCC"), vonr: n(), wifi: y(), hac: "Not found",
+    keyboard: "Keypad", t9: y("Predictive (XT9)"), dict: n(), group: y(), rcs: u("Unclear"),
+    signal: n(), imessage: n(), maps: n(), music: y(), bt: y("4.1"), jack: y(), camera: 2,
+    browser: y(), appstore: n(), social: y(),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "A cheap Verizon backup flip with 391 h standby and HD Voice, but no EVS or Wi-Fi calling.",
+    hdSteps: OLD_HD,
+    sources: [["FCC filing (codecs)", "https://fccid.io/V65S2720"]] },
+
+  { id: "tclflip4", name: "TCL Flip 4 5G", type: "flip", typeLabel: "Flip", price: 120, priceText: "$120 T-Mobile · $80 Metro", status: "Shipping",
+    unlocked: p("Sold locked to T-Mobile/Metro; unlock per carrier policy"), networks: "T-Mobile network incl. bands 71/n41",
+    os: "KaiOS 4.0", chip: "Qualcomm Snapdragon 4s Gen 2 (SM4635)", mah: 3000, swap: n(), standby: 360, talk: 40, real: "",
+    volte: y(), hd: y(), evs: y("NB/WB, per FCC"), vonr: y(), wifi: y(), hac: "M3/T3",
+    keyboard: "Keypad", t9: y("Predictive mode"), dict: n(), group: u("Not documented"), rcs: u("Likely SMS/MMS only"),
+    signal: n(), imessage: n("No Android apps"), maps: p("Google Maps; transit not confirmed"), music: y(), bt: y(), jack: y(), camera: 5,
+    browser: y("Kids Mode can block it"), appstore: y("KaiStore"), social: p("YouTube preinstalled"),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "Best rated battery of any phone here (360 h standby, 40 h talk) with HD Voice, EVS, 5G calling and Wi-Fi calling. It has a KaiOS browser and app store, no dictation, and is only sold carrier-locked.",
+    hd: y(), hdSteps: ["The manual has no VoLTE, HD Voice or Wi-Fi calling toggles; T-Mobile-network lines provision them automatically.", "Call options live under Settings > Network & Connectivity > Calling Settings."],
+    sources: [["TCL: Flip 4 5G specs", "https://us.tcl.com/products/flip-4-5g"], ["FCC HAC report (EVS/VoNR)", "https://fccid.io/pdf.php?id=7948807"], ["TCL Flip 4 5G review", "https://pausegadget.com/tcl-flip-4-5g-review/"], ["Phone Scoop specs", "https://www.phonescoop.com/phones/phone.php?p=7260"], ["T-Mobile listing", "https://www.t-mobile.com/cell-phone/tcl-flip-4"]] },
+
+  { id: "sonim", name: "Sonim XP3plus 5G", type: "flip", typeLabel: "Rugged flip", price: 270, priceText: "$270 T-Mobile · from $200 AT&T", status: "Shipping",
+    unlocked: p("Sold locked by AT&T/T-Mobile/Verizon; no unlocked US retail"), networks: "AT&T, T-Mobile, Verizon",
+    os: "Sonim OS (AOSP 14)", chip: "Qualcomm Snapdragon 4 Gen 2 (SM4450)", mah: 3000, swap: y(), standby: 270, talk: 30, real: "",
+    volte: y(), hd: y(), evs: y("NB/WB, per FCC"), vonr: y(), wifi: y(), hac: "M3/T3",
+    keyboard: "Keypad", t9: y("KT9 + prediction"), dict: n("Not documented"), group: y(), rcs: u("Not mentioned"),
+    signal: n(), imessage: n(), maps: n("No maps app"), music: y(), bt: y(), jack: y(), camera: 8,
+    browser: y("Can't be hidden"), appstore: n(), social: y("No app store"),
+    sensor: 4,
+    sensorEst: "Typical sensor class for an 8 MP budget camera; the maker publishes megapixels only.",
+    verdict: "The most complete call-audio list (HD Voice, EVS, 5G calling, Wi-Fi calling) on all three networks, with a removable battery. It has a basic browser, no dictation, and is only sold carrier-locked.",
+    hdSteps: ["Wi-Fi calling: Menu > Settings > Network & Internet > Calls & SMS > Wi-Fi calling.", "5G: Network & Internet > SIMs > Enable 5G / Preferred network type.", "VoLTE, HD Voice and EVS are automatic; no separate toggle."],
+    sources: [["Phone Scoop specs", "https://phonescoop.com/phones/phone.php?p=7203"], ["Telus spec sheet", "https://www.telus.com/en/business/smartphones/sonim-xp3plus-5g"], ["FCC HAC report (EVS)", "https://fccid.io/pdf.php?id=7674119"], ["FCC user manual", "https://fccid.io/pdf.php?id=7675107"], ["AT&T user guide", "https://lsreg.att.com/scmsassets/support/wireless/sonimxp3plus-att-ug-en-v2702-20250707-final.pdf"]] },
+
+  { id: "iris", name: "Consumer Cellular Iris Easy Flip 2", type: "flip", typeLabel: "Flip", price: 100, priceText: "$100", status: "Shipping",
+    unlocked: p("Sold locked; free unlock after 30 days active"), networks: "Consumer Cellular; AT&T bands + T-Mobile bands except 71/n41",
+    os: "Android 14-based (no Google)", chip: "Not published", mah: 3000, swap: n("Not user-removable"), standby: 288, talk: 15, real: "",
+    volte: y(), hd: y("AMR-WB / EVS-WB"), evs: y("NB/WB, per FCC"), vonr: n(), wifi: n(), hac: "11.7 dB gain (HAC 2019)",
+    keyboard: "Keypad", t9: y("KT9"), dict: n(), group: u("Not documented"), rcs: u("Not found"),
+    signal: n(), imessage: n(), maps: n(), music: y(), bt: y(), jack: p("Likely; not stated"), camera: 5,
+    browser: n(), appstore: n(), social: y(),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "Strong standby (288 h) and EVS over 4G with no browser at all, but no Wi-Fi or 5G calling, and you start on Consumer Cellular.",
+    hdSteps: ["No settings to change: VoLTE with HD Voice/EVS is automatic.", "The phone has no Wi-Fi calling."],
+    sources: [["Consumer Cellular: Iris Easy Flip 2", "https://consumercellular.com/blog/iris-easy-flip-2"], ["FCC HAC report (codecs)", "https://fccid.io/2A28USN331CC/Test-Report/HAC-T-Coil-v1-9131073.pdf"], ["User guide", "https://files.phonecompass.com/2026/06/consumer-cellular-iris-easy-flip-2-manual.pdf"], ["Unlock policy", "https://www.whistleout.com/CellPhones/Guides/how-to-unlock-consumer-cellular-phone"], ["Review", "https://pausegadget.com/consumer-cellular-iris-easy-flip-2-review/"]] },
+
+  { id: "sunbeam", name: "Sunbeam F1 Pro", type: "flip", typeLabel: "Rugged flip", price: 359, priceText: "$359", status: "Shipping",
+    unlocked: y(), networks: "AT&T, T-Mobile and Verizon networks; most MVNOs",
+    os: "BasicOS (Sunbeam)", chip: "MediaTek MT6739", mah: 2200, swap: y("Spares sold"), standby: 260, talk: 12, real: "~1 day weak signal; 2–3+ days normal",
+    volte: y(), hd: p("Likely: VoLTE on by default since late-2024 updates (inferred)"), evs: u("No HAC report on file"), vonr: n("4G only"), wifi: p("Unofficial; Verizon & T-Mobile networks"), hac: "M4/T4 (maker)",
+    keyboard: "Keypad", t9: y("Predictive T9"), dict: y("Premium ~$40/yr; needs data"), group: y(), rcs: n(),
+    signal: n("Compatible app in development"), imessage: n(), maps: p("Waze + HERE; no transit"), music: y(), bt: y(), jack: y(), camera: 5,
+    browser: n(), appstore: n(), social: y(),
+    standbyEst: "Android-based 4G flips draw ~6–10 mA in standby (Cat S22, Sonim XP3plus, Iris); 2,200 mAh at ~8.5 mA. Fits owners' 2–3+ days of real use.",
+    talkEst: "~180 mA, typical of older 28nm Android flips (Cat S22, Iris).",
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "The best dictation here (owners call it fast and accurate) plus predictive T9, unlocked on all three networks. Battery isn't rated in hours and lasts about 1–3 days, but it's swappable.",
+    hdSteps: ["VoLTE is automatic; look for \"4G\" in the status bar.", "Wi-Fi calling: enable it on your carrier account (with a 911 address), then System > Settings > Connectivity > WLAN > Wi-Fi Preferences > Advanced > Wi-Fi Calling > Enable. Works on most Verizon- and T-Mobile-network carriers, not AT&T's."],
+    sources: [["Sunbeam F1 Pro spec sheet", "https://sunbeamwireless.com/wp-content/uploads/2026/08/sunbeam-wireless-f1-pro-spec-sheet-2026-with-pine-web.pdf"], ["Battery life (Sunbeam)", "https://support.sunbeamwireless.com/support/solutions/articles/154000077282-how-long-does-the-battery-last-"], ["Carrier compatibility", "https://support.sunbeamwireless.com/support/solutions/articles/154000078361-carrier-compatibility"], ["T9 input", "https://support.sunbeamwireless.com/support/solutions/articles/154000080503-t9-input"], ["Speech-to-text", "https://support.sunbeamwireless.com/support/solutions/articles/154000080518-speech-to-text-input"], ["Group messaging", "https://support.sunbeamwireless.com/support/solutions/articles/154000077251-does-the-phone-support-group-messaging-"], ["Hearing aids", "https://support.sunbeamwireless.com/support/solutions/articles/154000155891-is-the-phone-compatible-with-hearing-aids-"], ["Owner reports", "https://forum.mudita.com/t/back-to-the-sunbeam-f1-bluebird/7362"]] },
+
+  { id: "agm8", name: "AGM M8 Flip", type: "flip", typeLabel: "Rugged flip", price: 99, priceText: "$99 ($79 sale)", status: "Shipping",
+    unlocked: y(), networks: "T-Mobile network; no band 71",
+    os: "Mocor RTOS", chip: "Unisoc T107", mah: 1500, swap: y("Screwdriver"), standby: 336, talk: 7, real: "",
+    volte: p("Only some areas/SIMs"), hd: p("Likely: VoLTE 'HD' icon; T107 phones sold with HD Voice (inferred)"), evs: u("No HAC report filed"), vonr: n(), wifi: n("No Wi-Fi"), hac: "M3/T3 (EU listing)",
+    keyboard: "Keypad", t9: u("Not documented"), dict: n(), group: p("MMS depends on APN"), rcs: u(),
+    signal: n(), imessage: n(), maps: n(), music: y("FM radio"), bt: y(), jack: y(), camera: 2,
+    browser: n(), appstore: n(), social: y(),
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "Truly dumb with two weeks of rated standby, but VoLTE only works in some areas, and one owner's calls failed until their plan changed.",
+    hdSteps: ["No VoLTE or HD Voice setting is documented. Test calls on your carrier during the return window."],
+    sources: [["AGM M8 Flip", "https://agmmobile.com/products/agm-m8-flip"], ["Review", "https://pausegadget.com/agm-m8-flip-review/"], ["FCC filing", "https://fccid.io/2A3DR-M8"]] },
+
+  { id: "agm9", name: "AGM M9", type: "bar", typeLabel: "Candybar", price: 49, priceText: "$49", status: "Shipping (may be sold out)",
+    unlocked: y(), networks: "T-Mobile version; bands 2/4/5/7/12/17",
+    os: "ThreadX", chip: "Unisoc T107", mah: 1000, swap: y(), standby: 220, talk: 4.7, real: "",
+    volte: p("Only some areas/SIMs"), hd: p("Likely: VoLTE 'HD' icon in manual (inferred)"), evs: u("No HAC report filed"), vonr: n(), wifi: n("No Wi-Fi"), hac: "Not found",
+    keyboard: "Keypad", t9: u("Listing says T9; predictive unverified"), dict: n(), group: p("MMS depends on APN"), rcs: u(),
+    signal: n(), imessage: n(), maps: n(), music: p("FM radio"), bt: y(), jack: y(), camera: 2,
+    browser: n(), appstore: n(), social: y(),
+    standbyEst: "Same Unisoc T107 and ThreadX-class OS as the AGM M8 (~4.5 mA); 1,000 mAh.",
+    talkEst: "Same chip as the AGM M8 (~214 mA). One UK retail listing claims 12 h, but it also lists wrong specs.",
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "A $49 backup at best: no battery ratings and unreliable VoLTE.",
+    hdSteps: ["No VoLTE or HD Voice setting is documented."],
+    sources: [["AGM M9", "https://agmmobile.com/products/agm-m9-rugged-4g"], ["Review", "https://pausegadget.com/agm-m9-review/"], ["FCC filing", "https://fccid.io/2A3DR-M94G"]] },
+
+  { id: "agm11", name: "AGM M11", type: "bar", typeLabel: "Rugged candybar", price: 89, priceText: "$89 ($68 Walmart)", status: "Shipping",
+    unlocked: y(), networks: "US T-Mobile version; FCC grant shows no band 71",
+    os: "ThreadX RTOS", chip: "Unisoc T127", mah: 4000, swap: y(), standby: 504, standbyNote: "~3 weeks (maker claim)", talk: 19, real: "1+ week of use (review)",
+    volte: p("Only some areas/SIMs"), hd: p("Likely: manual shows HD/VoLTE icon (inferred)"), evs: u("No HAC report filed"), vonr: n(), wifi: u("Not mentioned; Wi-Fi used for hotspot"), hac: "Not found",
+    keyboard: "Keypad", t9: u("Not documented"), dict: n(), group: p("MMS depends on APN"), rcs: u(),
+    signal: n(), imessage: n(), maps: p("Cloud Phone maps widget"), music: y("FM radio"), bt: y(), jack: y(), camera: 0.3, cameraText: "0.3–2 MP (sources conflict)",
+    browser: n(), appstore: p("Cloud Phone streams TikTok, YouTube, Gemini, Facebook"), social: n("Cloud Phone has TikTok, Facebook"),
+    talkEst: "Unisoc T127 at ~214 mA (like the T107 in the AGM M8); 4,000 mAh.",
+    sensor: 5,
+    sensorEst: "VGA\u20132 MP camera; at most ~1/5\".",
+    verdict: "The biggest battery of any keypad phone here (4,000 mAh, ~3 weeks claimed) and a power-bank feature, but VoLTE is iffy and it streams social apps.",
+    hdSteps: ["No VoLTE or HD Voice setting is documented."],
+    sources: [["AGM M11", "https://ca.agmmobile.com/en-us/products/agm-m11-4000mah-battery-wired-reverse-charging-4g-wifi-hotspot-rugged-cloud-phone-support-fm-radio-3-5mm-jack-128gb-expandable-storage"], ["Review (Spanish)", "https://androidphoria.com/reviews/analisis-movil-basico-agm-m11"], ["Cloud Phone device page", "https://developer.cloudfone.com/device/agm_m_11/"], ["FCC filing", "https://fccid.io/2A3DR-M11"]] },
+
+  { id: "punkt", name: "Punkt MP02", type: "bar", typeLabel: "Candybar", price: 299, priceText: "$299 (resellers)", status: "Sold out at Punkt",
+    unlocked: y(), networks: "AT&T only for VoLTE",
+    os: "Apostrophy APHY (Android 8.1-based)", chip: "Qualcomm Snapdragon 210", mah: 1280, swap: n(), standby: 180, talk: 4.2, real: "",
+    volte: p("AT&T only"), hd: u(), evs: u("No HAC report filed"), vonr: n(), wifi: u("Not mentioned"), hac: "Not found",
+    keyboard: "Keypad", t9: y("Predictive T9"), dict: n(), group: p("Receives MMS; can't forward"), rcs: u(),
+    signal: y("Pigeon app messages Signal users"), imessage: n(), maps: n("GPS only for 911"), music: n(), bt: y(), jack: n("USB-C adapter included"), camera: 0, cameraText: "None",
+    browser: n(), appstore: n(), social: y(),
+    sensor: 0,
+    verdict: "Messages real Signal users through its Pigeon app and has no browser or camera, but VoLTE works on AT&T only, talk time is 4.2 h, and security updates ended in 2021.",
+    hdSteps: ["Menu > Settings > Connectivity > Network > VoLTE: turn it on (AT&T only)."],
+    sources: [["Punkt MP02", "https://www.punkt.ch/products/mp02-4g-minimalist-phone"], ["Manual", "https://support.punkt.ch/en-US/mp02-4g-minimalist-phone-instruction-manual-3590767"], ["Pigeon (Signal)", "https://www.punkt.ch/pages/mp02-4g-minimalist-phone-pigeon"], ["Review", "https://pausegadget.com/punkt-mp02-review/"]] },
+
+  { id: "nokia3210", name: "Nokia 3210 4G (2024)", type: "bar", typeLabel: "Candybar", price: 80, priceText: "~$80 (€70)", status: "Discontinued at HMD",
+    unlocked: y(), networks: n("EU bands only (no 2/4/12/66/71); no FCC ID"), os: "Series 30+", chip: "Unisoc T107", mah: 1450, swap: y(), standby: 300, talk: 9.8, real: "About a week",
+    volte: p("Yes in Europe"), hd: u(), evs: u("No US FCC filing"), vonr: n(), wifi: n("No Wi-Fi"), hac: "Not found",
+    keyboard: "Keypad", t9: u("Multi-tap confirmed; predictive not found"), dict: n(), group: p("Group SMS (owner)"), rcs: n(),
+    signal: n(), imessage: n(), maps: n("No GPS"), music: y("MP3, FM radio"), bt: y(), jack: y(), camera: 2,
+    browser: p("Opera Mini, barely usable"), appstore: n(), social: y("No apps"),
+    standbyEst: "Unisoc T107 on S30+ at ~5 mA (Nokia 105 4G with the same battery is rated 288 h); 1,450 mAh.",
+    sensor: 5,
+    sensorEst: "Typical sensor class for a cheap 2\u20135 MP camera; the maker publishes megapixels only.",
+    verdict: "The classic battery-and-buttons phone, but it's built only for European networks and has no US certification, so calls in the US are unlikely to work reliably.",
+    hdSteps: ["Not applicable in the US: no US bands or FCC certification."],
+    sources: [["HMD: Nokia 3210 specs", "https://www.hmd.com/en_gb/nokia-3210"], ["GSMArena specs", "https://www.gsmarena.com/nokia_3210-12990.php"], ["Battery comparison", "https://uz.kursiv.media/en/2026-08-24/nokia-300-charge-brings-a-3700mah-battery-to-a-dumbphone/"]] },
+
+  { id: "light3", name: "Light Phone III", type: "touch", typeLabel: "OLED touchscreen", price: 799, priceText: "$799 list · $899 new pre-orders", status: "Shipping",
+    unlocked: y("eSIM + nano SIM"), networks: "AT&T, T-Mobile (incl. Mint, US Mobile); Verizon in certification",
+    os: "LightOS (Android-based)", chip: "Qualcomm Snapdragon 4 Gen 2 (SM4450)", mah: 1800, swap: y(), standby: 165, talk: 16, real: "1–3 days (Light); ~1–2 days (Field Mag)",
+    volte: y(), hd: y(), evs: u("No HAC report on file"), vonr: u(), wifi: y(), hac: "Not found",
+    keyboard: "Touch keyboard", t9: n("No autocorrect"), dict: y("Needs data"), group: y("Early bugs fixed in 2025–26 updates"), rcs: n(),
+    signal: n("Signal tool in the works"), imessage: n(), maps: y("HERE: walk, drive, bike, transit"), music: y("Music + podcasts"), bt: y(), jack: n("USB-C"), camera: 50, cameraText: "50 MP (12 MP output)",
+    browser: n(), appstore: p("Vetted Tool Library due Nov 2026"), social: y(),
+    standbyEst: "Same Snapdragon 4 Gen 2 as the Sonim XP3plus 5G (~11 mA standby); 1,800 mAh. Fits Light's 1–3 days of use.",
+    talkEst: "~110 mA, scaled from the Sonim XP3plus 5G (same chip).",
+    sensor: 2.8,
+    sensorEst: "Not published. Typical for a budget 50 MP sensor binned to 12 MP.",
+    verdict: "The most polished minimal phone, with HD Voice, Wi-Fi calling, dictation and transit directions. Battery lasts 1–3 days, and there's no Signal, RCS or iMessage yet.",
+    hdSteps: ["Wi-Fi calling: Settings > Preferences > Phone > Wifi Calling (Off / Cellular Preferred / Wifi Preferred).", "VoLTE and HD Voice are automatic; no toggle."],
+    sources: [["Light Phone III review", "https://pausegadget.com/light-phone-iii-review/"], ["Phone Scoop specs", "https://www.phonescoop.com/phones/phone.php?p=7252"], ["Wi-Fi calling (Light support)", "https://support.thelightphone.com/hc/en-us/articles/10233560994196"], ["Field Mag review", "https://fieldmag.com/articles/light-phone-iii-review"], ["FCC filing", "https://fccid.io/2AIBC-GOLIGHT3"]] },
+
+  { id: "lightflip", name: "Light Flip", type: "flip", typeLabel: "Flip · T9", price: 299, priceText: "$299 announced · $349 listed", status: "Pre-order · Apr 2027",
+    unlocked: y(), networks: "Certification in progress (Verizon pending)",
+    os: "LightOS", chip: "MediaTek MT8873", mah: 1800, swap: y("Replaceable"), standby: 180, talk: 16, real: "~36 h (Light estimate)",
+    volte: y("Dual 4G VoLTE (spec)"), hd: u(), evs: u("No FCC filing yet"), vonr: u(), wifi: p("Likely, as on Phone III"), hac: "Not found",
+    keyboard: "Keypad", t9: y("Predictive T9"), dict: y("Needs data"), group: u(), rcs: n(),
+    signal: n(), imessage: n(), maps: p("Directions; transit not stated"), music: y("Music + podcasts"), bt: y(), jack: y(), camera: 50, cameraText: "50 MP (12 MP output)",
+    browser: n(), appstore: p("Tool Library"), social: y(),
+    standbyEst: "Efficient 4nm MediaTek 5G chip at ~10 mA; 1,800 mAh. Light's own estimate is ~36 h of use.",
+    talkEst: "~110 mA on a modern 5G modem.",
+    sensor: 2.76,
+    sensorEst: "Not published. Typical for a budget 50 MP sensor.",
+    verdict: "The only keypad phone with both predictive T9 and dictation and no browser, but it's unreleased, Light estimates only about a day and a half per charge, and call specs aren't published.",
+    hdSteps: ["Not published yet; it ships in April 2027."],
+    sources: [["Light Flip review", "https://pausegadget.com/light-flip-review/"], ["Light Flip vs Light Phone III", "https://pausegadget.com/light-flip-vs-light-phone-iii/"], ["Liliputing", "https://liliputing.com/light-flip-flip-phone-has-minimalist-design-and-features-plus-a-keypad-and-t9-predictive-text/"], ["MediaTek MT8873", "https://www.mediatek.com/iot/modem-based-iot/mt8873"]] },
+
+  { id: "callback", name: "Commodore Callback 8020", type: "flip", typeLabel: "Flip · T9", price: 399, priceText: "From $399", status: "Pre-order (FCC pending)",
+    unlocked: y("Not stated; world phone"), networks: p("Bands cover AT&T/T-Mobile/Verizon (incl. 71); no carrier named; no band 14"), os: "Sailfish OS (Commodore)", chip: "MediaTek Helio G81", mah: 1850, mahNote: "Liliputing: 1,550", swap: y("Quick-swap"), standby: 185, talk: 12, real: "\"A number of days\" expected",
+    volte: y(), hd: p("Likely: inferred from VoLTE"), evs: u("No FCC filing yet"), vonr: n("4G only"), wifi: u(), hac: "Not found",
+    keyboard: "Keypad (touch off by default)", t9: y("Predictive"), dict: u(), group: n("Not yet supported"), rcs: n("Left out on purpose"),
+    signal: y(), imessage: y("OpenBubbles / Sunbird"), maps: p("Pure Maps; Google Maps whitelisted"), music: y("DAC, lossless, Spotify, FM"), bt: y(), jack: y("Per press photos"), camera: 48,
+    browser: n("Blocked at system level"), appstore: p("Curated Commostore, no Play"), social: y("Blocked at system level"),
+    standbyEst: "Helio G81 (12nm) plus Sailfish with Android support at ~10 mA; 1,850 mAh; Commodore expects 'a number of days' and hasn't finished battery tuning.",
+    talkEst: "~160 mA, typical of 12nm phone chips over VoLTE.",
+    sensor: 2,
+    sensorEst: "Commodore says only '48 MP Sony'; 1/2\" if it's the common IMX582.",
+    verdict: "Signal and iMessage on a flip with the best flip-phone camera and audio and a browser block you can't turn off. Not shipping until FCC approval; battery unrated.",
+    hdSteps: ["Not published yet. VoLTE is supported; Commodore hasn't documented HD Voice or Wi-Fi calling."],
+    sources: [["Commodore Callback 8020", "https://www.commodore.net/callback"], ["Callback apps", "https://commodore.net/dont-call-it-dumb-the-apps-of-the-commodore-callback/"], ["Callback updates", "https://commodore.net/commodore-callback-8020-updates/"], ["Liliputing", "https://liliputing.com/?p=201392"]] },
+
+  { id: "kompakt", name: "Mudita Kompakt", type: "eink", typeLabel: "E Ink touchscreen", price: 399, priceText: "$399", status: "Shipping",
+    unlocked: y(), networks: p("AT&T, T-Mobile, Verizon tested; Verizon picky"), os: "MuditaOS K (de-Googled AOSP)", chip: "MediaTek MT6761V", mah: 3300, swap: y("$10 replacement"), standby: 144, standbyNote: "\"Up to 6 days\"", talk: 16, real: "~3–6 days (owners)",
+    volte: y(), hd: p("Likely: inferred from VoLTE"), evs: u("No HAC report on file"), vonr: n("4G only"), wifi: y(), hac: "Not found",
+    keyboard: "Touch (E Ink)", t9: y("Predictive + next-word (OS 1.6, Aug 2026)"), dict: n(), group: p("Unreliable; fix in progress"), rcs: n("Not planned"),
+    signal: y("Sideloaded"), imessage: y("OpenBubbles, sideloaded"), maps: p("Offline maps; no transit, no Google Maps"), music: p("Local files only"), bt: y("5.0"), jack: y(), camera: 8,
+    browser: p("None built in; sideloadable"), appstore: n("Sideload via Mudita Center"), social: p("Possible by sideloading"),
+    talkEst: "~200 mA for the MT6761 (Helio A22) over VoLTE; 3,300 mAh.",
+    sensor: 4,
+    sensorEst: "Typical sensor class for an 8 MP budget camera; the maker publishes megapixels only.",
+    verdict: "The closest you can buy today to the first wish list: Signal and iMessage by sideloading, multi-day battery. No RCS, no Google Maps, weak camera.",
+    hdSteps: ["VoLTE and Wi-Fi calling are supported; Mudita documents no HD Voice setting.", "If AT&T rejects the IMEI, owners activate the SIM in another phone first."],
+    sources: [["Mudita: Kompakt specs", "https://support.mudita.com/en/support/solutions/articles/77000577372-mudita-kompakt-technical-specifications"], ["Mudita: feature list", "https://www.mudita.com/products/phones/mudita-kompakt/full-feature-list"], ["Mudita forum: US carriers", "https://forum.mudita.com/t/us-providers-that-work/8209"], ["Mudita forum: group MMS", "https://forum.mudita.com/t/mms-group-chats-on-kompakt/14273"],["Mudita forum: Signal & battery", "https://forum.mudita.com/t/mms-and-messaging/10403"], ["Mudita forum: iMessage", "https://forum.mudita.com/t/imessage-is-working-perfectly-on-kompakt/9313"], ["Mudita forum: RCS", "https://forum.mudita.com/t/rcs-must-be-supported/14895"], ["Mudita forum: Google Maps", "https://forum.mudita.com/t/google-maps-sideloaded/10919"]] },
+
+  { id: "sidephone", name: "Sidephone SP-01", type: "bar", typeLabel: "Swappable keypad", price: 299, priceText: "$299 ($249 at launch)", status: "Shipping",
+    unlocked: y(), networks: p("T-Mobile + MVNOs; AT&T limited in places; not Verizon"), os: "Custom AOSP 12 (no Google)", chip: "MediaTek MT8766", mah: 2000, swap: n(), standby: 285, talk: 12, real: "\"All day\"; up to 8 days light use (claim)",
+    volte: y(), hd: p("Likely: inferred from VoLTE"), evs: u("No HAC report on file"), vonr: n("4G only"), wifi: y("Carrier limits apply"), hac: "Not found",
+    keyboard: "Swappable keypads", t9: y("TT9 predictive; predictive QWERTY"), dict: y("Cloud voice input; needs data"), group: y(), rcs: n("In progress"),
+    signal: y("Messaging pack"), imessage: n("Listed as unsupported"), maps: p("HERE + Organic Maps; no Google Maps"), music: y("Auxio"), bt: y("4.2"), jack: n(), camera: 13,
+    browser: p("Optional Vivaldi/Firefox"), appstore: p("Curated App Library + sideloading"), social: p("None offered; not blocked"),
+    standbyEst: "MT8766 (12nm) on Google-free AOSP, so fewer background wake-ups: ~7 mA; 2,000 mAh. Fits press reports of up to 8 days of light use.",
+    talkEst: "~170 mA, typical of 12nm Android phones over VoLTE.",
+    sensor: 3.1,
+    sensorEst: "Sidephone says '13 MP Samsung ISOCELL'; 1/3.1\" if it's the common S5K3L6.",
+    verdict: "De-Googled keypad Android with Signal, predictive T9 and swappable keypads. No RCS yet, no Verizon, and a browser is an optional add-on.",
+    hdSteps: ["VoLTE and Wi-Fi calling are supported, with carrier limits; Sidephone documents no HD Voice setting."],
+    sources: [["Sidephone specs", "https://docs.sidephone.com/en/articles/13624506-specifications"], ["Sidephone limitations", "https://docs.sidephone.com/en/articles/13393795-sidephone-s-current-limitations"], ["Supported apps", "https://docs.sidephone.com/en/articles/13625998-officially-supported-applications"], ["Sidephone FAQ", "https://usa.sidephone.com/pages/faq"], ["FCC filing", "https://fccid.io/2BTWXSP01"]] },
+
+  { id: "wisephone", name: "Techless Wisephone II", type: "touch", typeLabel: "Touchscreen", price: 399, priceText: "$399 + $14.99/mo", status: "Shipping",
+    unlocked: y("Bring your own carrier"), networks: p("AT&T, T-Mobile; Verizon postpaid only"), os: "WiseOS (locked-down Android)", chip: "Samsung Exynos 1330 (A16); A17 now shipping", mah: 5000, swap: n(), standby: 350, standbyNote: "A16 and A17 ratings", talk: 47, real: "Multi-day (maker)",
+    volte: y(), hd: y(), evs: y("NB/WB/SWB, per FCC (A16)"), vonr: y("Hardware supports"), wifi: p("Hardware supports; WiseOS not confirmed"), hac: "Not found",
+    keyboard: "Touch keyboard", t9: n("Touch keyboard"), dict: u(), group: y(), rcs: y("Google Messages"),
+    signal: y("Tool Drawer"), imessage: u(), maps: y("Google Maps default"), music: y("Music app; Spotify optional"), bt: y("5.3"), jack: n("USB-C adapter"), camera: 50,
+    browser: n(), appstore: p("Curated Tool Drawer"), social: y(),
+    sensor: 2.76,
+    sensorNote: "Samsung ISOCELL JN1 \u00b7 0.64 \u00b5m \u00b7 f/1.8",
+    verdict: "The best call audio of any phone here (EVS super-wideband in the FCC filing), RCS, Google Maps and a 350 h standby rating on Samsung hardware with no browser. The cost is $14.99/mo for the extras and a touchscreen smartphone body.",
+    hdSteps: ["VoLTE, HD Voice and EVS are automatic on Samsung hardware.", "Wi-Fi calling depends on WiseOS and your carrier; check Settings > Connections > Wi-Fi Calling if it's exposed."],
+    sources: [["Wisephone II", "https://wisephone.com/pages/wisephone-ii"], ["Wisephone II FAQ", "https://techless.zendesk.com/hc/en-us/articles/43875807306637-Visit-Wisephone-II-FAQ"], ["Charity Mobile specs (A16)", "https://www.charitymobile.com/products/phones/techless-wisephone-ii-a16"], ["Phone Scoop: Galaxy A16 5G", "https://www.phonescoop.com/phones/phone.php?p=7193"], ["FCC HAC report: A16 (EVS)", "https://fccid.io/A3LSMA166U/Test-Report/FCC-Report-HAC-T-Coil-Signal-7763847.pdf"], ["FCC HAC report: A17", "https://fccid.io/A3LSMA176U/Test-Report/HAC-T-Coil-Test-Report-1-of-2-8726405.pdf"],["Wisephone II", "https://wisephone.com/pages/wisephone-ii"], ["Subscription FAQ", "https://techless.notion.site/Q-What-is-included-in-the-Wisephone-II-subscription-11b214fba0e1803c90dfde7b896a78b0"], ["Review", "https://pausegadget.com/?p=826"]] },
+
+  { id: "balance", name: "Balance Phone", type: "touch", typeLabel: "Touchscreen", price: 480, priceText: "£379–429 · €449", status: "Shipping (UK/EU)",
+    unlocked: y(), networks: p("EU model has US bands; US carrier VoLTE not confirmed"), os: "Balance OS on One UI (Android 16)", chip: "Samsung Exynos 1480", mah: 5000, swap: n(), standby: 403, talk: 46, real: "29 h video loop (Expert Reviews)",
+    volte: p("Yes on US A37; EU unit unconfirmed"), hd: p("Yes on US A37"), evs: p("NB/WB/SWB on US A37, per FCC"), vonr: p("US A37 yes"), wifi: p("US A37 yes"), hac: "Not found",
+    keyboard: "Touch keyboard", t9: n("Touch keyboard"), dict: p("Android voice typing, likely"), group: u(), rcs: u(),
+    signal: y(), imessage: u(), maps: y("Google Maps"), music: y("Spotify allowed"), bt: y(), jack: n(), camera: 50,
+    browser: p("Chrome with some sites filtered"), appstore: p("Google Play; blocked apps won't open"), social: y("Blocked at system level"),
+    standbyEst: null,
+    talkEst: null,
+    standbyNote: "US Galaxy A37 rating; EU model assumed similar",
+    talkNote: "US Galaxy A37 rating",
+    sensor: 1.56,
+    sensorNote: "Galaxy A37 \u00b7 1.0 \u00b5m \u00b7 f/1.8 \u00b7 OIS (PhoneArena says 1/1.96\")",
+    verdict: "A Samsung Galaxy A37 with social media blocked but Chrome and the Play Store underneath: the most capable and least locked down, and sold in the UK/EU only.",
+    hdSteps: ["On Samsung hardware, VoLTE, HD Voice and EVS are automatic; Wi-Fi calling is under Settings > Connections > Wi-Fi Calling."],
+    sources: [["Balance Phone (official)", "https://thebalancephone.com"], ["GSMArena: Galaxy A37 5G", "https://www.gsmarena.com/samsung_galaxy_a37_5g-14378.php"], ["FCC HAC report: US A37 (EVS)", "https://fccid.io/A3LSMA376U/Test-Report/HAC-T-Coil-Test-Report-9030422.pdf"],["TechRadar hands-on", "https://techradar.com/phones/i-swapped-my-iphone-for-the-distraction-free-balance-phone-to-curb-my-social-media-habit-and-it-wasnt-quite-the-digital-detox-i-expected"], ["Expert Reviews", "https://www.expertreviews.co.uk/technology/phones/balance-phone-review"], ["Charity Mobile: US Galaxy A37 ratings", "https://charitymobile.com/products/phones/samsung-galaxy-a37-5g"]] },
+
+  { id: "pixel6a", name: "Pixel 6a, locked down", type: "touch", typeLabel: "Touchscreen", price: 137, priceText: "~$137 refurbished", status: "Used · updates end Jul 2027",
+    unlocked: y("Buy the unlocked model"), networks: y("AT&T, T-Mobile, Verizon"),
+    os: "Android + OwnDroid as device owner", chip: "Google Tensor (GS101) + Exynos 5123 modem", mah: 4410, mahNote: "When new; used units often hold ~80–85%", swap: n(),
+    standby: 180, standbyEst: "No rating published. Tensor's Exynos modem idles warm (~24 mA); fits owners' ~0.5%/h overnight drain. Less on a worn battery.",
+    talk: 24, talkNote: "GSMArena measured 23 h 45 min", real: "GSMArena endurance rating 94 h",
+    volte: y(), hd: y("AMR-WB, per FCC"), evs: y("NB/WB/SWB, per FCC"), vonr: p("Tested in FCC report; carrier-dependent"), wifi: y(), hac: "M3/T4",
+    keyboard: "Touch keyboard", t9: n("Touch keyboard"), dict: y("Gboard on-device voice typing"), group: y(), rcs: y("Google Messages"),
+    signal: y("Allowed"), imessage: y("OpenBubbles"), maps: y("Google Maps"), music: y(), bt: y("5.2"), jack: n("USB-C adapter"), camera: 12.2, cameraText: "f/1.7 · OIS · 12 MP ultrawide",
+    sensor: 2.55, sensorNote: "Sony IMX363 · 1.4 µm · f/1.7 · OIS",
+    browser: n("Chrome hidden; unhide only over ADB"), appstore: n("New installs blocked by OwnDroid"), social: y("Not installed; installs blocked"),
+    verdict: "A used Pixel 6a with a device-owner app hiding the browser and blocking new installs. It has some of the best call audio here (EVS super-wideband, per FCC), plus Signal, RCS, good on-device dictation and Google Maps, for about $137. The costs: a touchscreen, no headphone jack, about a week of standby at best, and security updates end July 2027.",
+    hdSteps: ["VoLTE, HD Voice and EVS are automatic once VoLTE is on: Settings > Network & internet > SIMs > your SIM > VoLTE (or 4G calling).", "Wi-Fi calling: same screen > Wi-Fi calling.", "Lockdown: follow the Android guide below the table."],
+    sources: [["FCC HAC T-Coil report (codecs)", "https://fccid.io/A4RGX7AS/Test-Report/A4RGX7AS-HAC-T-Coil-r1-5802548"], ["GSMArena review: battery", "https://www.gsmarena.com/google_pixel_6a-review-2460p3.php"], ["Back Market price guide", "https://www.backmarket.com/en-us/price-guide/google-pixel-6a"], ["Pixel update schedule", "https://support.google.com/pixelphone/answer/4457705"], ["OwnDroid", "https://github.com/BinTianqi/OwnDroid"]] },
+
+  { id: "iphonese3", name: "iPhone SE (2022), locked down", type: "touch", typeLabel: "Touchscreen", price: 124, priceText: "~$124 refurbished", status: "Used · iOS 27 supported",
+    unlocked: y("Buy an unlocked unit"), networks: y("AT&T, T-Mobile, Verizon"),
+    os: "iOS + Screen Time or supervision", chip: "Apple A15 Bionic + Snapdragon X57 modem", mah: 2018, mahNote: "Small; used units often at ~80–90% health", swap: n(),
+    standby: 165, standbyNote: "GSMArena test", talk: 15, talkEst: "Apple rated the 2020 SE at 13 h of talk; GSMArena measured the 2022 model about 2 h better on calls.",
+    real: "GSMArena endurance rating 62 h",
+    volte: y(), hd: y(), evs: p("Apple has supported EVS since iPhone 8; no public codec report"), vonr: p("Carrier-dependent"), wifi: y(), hac: "M3/T4",
+    keyboard: "Touch keyboard", t9: n("Touch keyboard"), dict: y("On-device Apple dictation"), group: y(), rcs: y("iOS 18+, most US carriers"),
+    signal: y("Allowed"), imessage: y("Built in"), maps: y("Apple or Google Maps"), music: y(), bt: y("5.0"), jack: n("Lightning adapter"), camera: 12, cameraText: "f/1.8 · OIS",
+    sensor: 3, sensorEst: "Apple doesn't publish it; this iPhone 8-class 12 MP sensor is widely reported as 1/3\" with 1.22 µm pixels.",
+    browser: n("Safari hidden; web filter allows no sites"), appstore: n("Installs blocked"), social: y("Not installed; installs blocked"),
+    verdict: "The cheapest iPhone still getting updates, locked down with Screen Time or a supervision profile. Native iMessage, RCS, excellent on-device dictation, Signal and Touch ID, and the iPhone web filter also blocks web pages inside other apps. The catch is battery: a 2,018 mAh cell and one of the shortest standby times here. A refurbished iPhone 13 (~$244) has a much bigger battery (~3,200 mAh) and camera sensor.",
+    hdSteps: ["VoLTE and HD Voice are on by default on US carriers; check Settings > Cellular > Cellular Data Options > Voice & Data.", "Wi-Fi calling: Settings > Cellular > Wi-Fi Calling.", "RCS: Settings > Apps > Messages > RCS Messaging.", "Lockdown: follow an iPhone guide below the table."],
+    sources: [["GSMArena review: battery", "https://www.gsmarena.com/apple_iphone_se_2022-review-2405p3.php"], ["GSMArena specs", "https://www.gsmarena.com/apple_iphone_se_(2022)-11410.php"], ["Back Market price guide", "https://www.backmarket.com/en-us/price-guide/iphone-se-2022"], ["Apple: HAC ratings", "https://support.apple.com/106349"], ["AppleInsider: iPhone EVS support", "https://appleinsider.com/articles/17/09/25/apples-iphone-8-supports-evs-for-high-quality-audio-over-lte"], ["Tom's Guide: iOS 27 devices", "https://www.tomsguide.com/phones/iphones/ios-27-supported-devices-see-which-iphones-did-and-didnt-make-the-cut"], ["Korben: dumbphone via Apple Configurator", "https://korben.info/en/apple-configurator-turn-iphone-into-dumbphone.html"]] },
+
+  { id: "minimal2", name: "Minimal Phone 2", type: "qwerty", typeLabel: "QWERTY keyboard", price: 599, priceText: "From $599", status: "Kickstarter · Dec 2026",
+    unlocked: y(), networks: p("Unlocked; NA LTE claimed; bands unverified"), os: "Minimal OS (Android; optional de-Googled ROM)", chip: "MediaTek Dimensity 8300", mah: 3400, mahNote: "Sources say 3,000–3,600", swap: u(), standby: 240, talk: 25, real: "Not yet shipping",
+    volte: y(), hd: p("Likely: inferred from VoLTE"), evs: u("No FCC filing yet"), vonr: p("Chipset supports VoNR"), wifi: u(), hac: "Not found",
+    keyboard: "Backlit QWERTY", t9: n("Physical QWERTY"), dict: p("Android voice typing, likely"), group: p("Google Messages, likely"), rcs: p("Google Messages, likely"),
+    signal: p("Play Store, likely"), imessage: p("Teased via OpenBubbles"), maps: p("Google Maps, likely"), music: p("Likely"), bt: y("5.4"), jack: y(), camera: 50,
+    browser: p("Likely"), appstore: y("Google Play"), social: n("Optional self-blocking; undo needs factory reset"),
+    standbyEst: "Smartphone-class chip (Dimensity 8300) with Google services at ~14 mA, like the Galaxy-based Wisephone; ~3,400 mAh.",
+    talkEst: "~135 mA; a little higher than the Galaxy A16's rating because of the more powerful chip.",
+    sensor: 2.76,
+    sensorNote: "0.64 \u00b5m \u00b7 f/1.8 \u00b7 autofocus",
+    verdict: "A BlackBerry-style keyboard smartphone with Google services, iMessage teased via OpenBubbles, and self-imposed blocks that take a factory reset to undo. Not shipping until December 2026.",
+    hdSteps: ["Not published yet."],
+    sources: [["Minimal Company support", "https://minimalcompany.com/pages/support?view=mp2-support"],["Notebookcheck: iMessage", "https://www.notebookcheck.net/Minimal-Phone-2-with-physical-QWERTY-keyboard-5G-and-iMessage-support-gets-12-GB-RAM-upgrade-as-Kickstarter-soars.1379114.0.html"], ["Notebookcheck: specs", "https://notebookcheck.net/Minimal-Phone-2-spec-sheet-reveals-a-MediaTek-processor-90Hz-display-and-faster-wired-charging.1364525.0.html"]] }
+];
+
+const PRODUCT = {
+  sonimxp3: ebay("Sonim XP3plus XP3900"),
+  duraxv: ebay("Kyocera DuraXV Extreme+"),
+  nokia2780: ebay("Nokia 2780 Flip"),
+  cats22: ebay("Cat S22 Flip"),
+  keyone: ebay("BlackBerry KEYone"),
+  titanpocket: ebay("Unihertz Titan Pocket"),
+  light2: ebay("Light Phone II"),
+  cadence: ebay("Kyocera Cadence LTE"),
+  tclflip4: "https://us.tcl.com/products/flip-4-5g",
+  sonim: "https://www.t-mobile.com/cell-phone/sonim-xp3plus-5g",
+  iris: "https://www.consumercellular.com/shopping/details/iris_easy_flip_2",
+  sunbeam: "https://sunbeamwireless.com/product/sunbeam-f1-pro-aspen-rugged-dumbphone-with-waze-and-hotspot/",
+  agm8: "https://agmmobile.com/products/agm-m8-flip",
+  agm9: "https://agmmobile.com/products/agm-m9-rugged-4g",
+  agm11: "https://www.agmmobile.com/products/agm-m11-rugged-power-bank-phone",
+  punkt: "https://www.punkt.ch/products/mp02-4g-minimalist-phone",
+  nokia3210: "https://www.hmd.com/en_gb/nokia-3210",
+  light3: "https://www.thelightphone.com/lightiii",
+  lightflip: "https://www.thelightphone.com/lightflip",
+  callback: "https://www.commodore.net/callback",
+  kompakt: "https://store.mudita.com/store/mudita-kompakt",
+  sidephone: "https://usa.sidephone.com/products/sidephone",
+  wisephone: "https://wisephone.com/pages/wisephone-ii",
+  balance: "https://www.thebalancephone.com/products/balance-phone",
+  minimal2: "https://minimalcompany.com/pages/shop?view=mp2-shop",
+  pixel6a: ebay("Google Pixel 6a unlocked"),
+  iphonese3: ebay("iPhone SE 2022 unlocked")
+};
+
+const STATUS_RANK = { y: 4, p: 3, q: 1, u: 1, n: 0 };
+const STATUS_WORD = { y: "Yes", n: "No", p: "Partly", u: "Not found", q: "Researching" };
+function vcell(val, invert) {
+  if (!Array.isArray(val)) return text(val);
+  let [s, t] = val;
+  let cls = s;
+  if (invert) cls = s === "y" ? "n" : s === "n" ? "y" : s;
+  return `<span class="v ${cls}">${STATUS_WORD[s]}</span>${t ? `<span class="note">${t}</span>` : ""}`;
+}
+function text(t) {
+  if (Array.isArray(t)) return vcell(t);
+  return t ? `<span class="txt">${t}</span>` : `<span class="v u">Not found</span>`;
+}
+function numcell(v, note, unit, est) {
+  if (Array.isArray(v)) return vcell(v);
+  if (v === null || v === undefined) return `<span class="v u">Not published</span>${note ? `<span class="note">${note}</span>` : ""}`;
+  if (est) return `<span class="num est">~${v.toLocaleString()}${unit || ""}</span><span class="estlbl">Estimated</span><span class="note">${est}</span>`;
+  return `<span class="num">${v.toLocaleString()}${unit || ""}</span>${note ? `<span class="note">${note}</span>` : ""}`;
+}
+const statusSort = k => p => Array.isArray(p[k]) ? STATUS_RANK[p[k][0]] : 2;
+const numSort = k => p => (typeof p[k] === "number" ? p[k] : -1);
+const textSort = k => p => (Array.isArray(p[k]) ? "~" : (p[k] || "~")).toString().toLowerCase();
+
+const GROUP_KEYS = [
+  ["", ["name", "type", "price", "status", "unlocked", "networks"]],
+  ["Hardware", ["os", "chip", "swap"]],
+  ["Battery", ["mah", "standby", "talk", "real"]],
+  ["Call audio", ["volte", "hd", "evs", "vonr", "wifi"]],
+  ["Texting", ["keyboard", "t9", "dict", "group", "rcs"]],
+  ["Apps & extras", ["signal", "imessage", "maps", "music", "bt", "jack", "camera", "sensor", "browser", "appstore", "social"]]
+];
+const GROUP_OF = Object.fromEntries(GROUP_KEYS.flatMap(([g, ks]) => ks.map(k => [k, g])));
+const DEFAULT_VISIBLE = ["price", "unlocked", "mah", "standby", "talk", "volte", "hd", "evs", "wifi", "t9", "dict", "rcs", "signal", "camera", "sensor", "browser"];
+const COLS = [
+  { key: "name", label: "Phone", sticky: true, sort: textSort("name"), str: true },
+  { key: "type", label: "Type", sort: textSort("typeLabel"), str: true, cell: p => text(p.typeLabel) },
+  { key: "price", label: "Price", sort: numSort("price"), cell: p => { const m = p.priceText.match(/^(from\s+)?[~≈]?[$£€][\d,.]+(–[\d,.]+)?/i); return `<span class="num">${m ? m[0] : p.priceText}</span>${m && m[0] !== p.priceText ? `<span class="note">${p.priceText}</span>` : ""}`; } },
+  { key: "status", label: "Status", sort: textSort("status"), str: true, cell: p => text(p.status) },
+  { key: "unlocked", label: "Unlocked", sort: statusSort("unlocked"), cell: p => vcell(p.unlocked) },
+  { key: "networks", label: "Networks", sort: textSort("networks"), str: true, cell: p => text(p.networks) },
+  { key: "os", label: "OS", g: true, sort: textSort("os"), str: true, cell: p => text(p.os) },
+  { key: "chip", label: "Chipset", sort: textSort("chip"), str: true, cell: p => text(p.chip) },
+  { key: "swap", label: "Swappable", sort: statusSort("swap"), cell: p => vcell(p.swap) },
+  { key: "mah", label: "Capacity", sort: numSort("mah"), cell: p => numcell(p.mah, p.mahNote, " mAh") },
+  { key: "standby", label: "Standby (h)", g: true, sort: numSort("standby"), cell: p => numcell(p.standby, p.standbyNote, "", p.standbyEst) },
+  { key: "talk", label: "Talk (h)", sort: numSort("talk"), cell: p => numcell(p.talk, p.talkNote, "", p.talkEst) },
+  { key: "real", label: "Real-world", sort: textSort("real"), str: true, cell: p => text(p.real) },
+  { key: "volte", label: "VoLTE", g: true, sort: statusSort("volte"), cell: p => vcell(p.volte) },
+  { key: "hd", label: "HD Voice", sort: statusSort("hd"), cell: p => vcell(p.hd) },
+  { key: "evs", label: "EVS", sort: statusSort("evs"), cell: p => vcell(p.evs) },
+  { key: "vonr", label: "5G calling", sort: statusSort("vonr"), cell: p => vcell(p.vonr) },
+  { key: "wifi", label: "Wi-Fi calling", sort: statusSort("wifi"), cell: p => vcell(p.wifi) },
+  { key: "keyboard", label: "Keyboard", g: true, sort: textSort("keyboard"), str: true, cell: p => text(p.keyboard) },
+  { key: "t9", label: "Predictive T9", sort: statusSort("t9"), cell: p => vcell(p.t9) },
+  { key: "dict", label: "Dictation", sort: statusSort("dict"), cell: p => vcell(p.dict) },
+  { key: "group", label: "Group texts", sort: statusSort("group"), cell: p => vcell(p.group) },
+  { key: "rcs", label: "RCS", sort: statusSort("rcs"), cell: p => vcell(p.rcs) },
+  { key: "signal", label: "Signal", g: true, sort: statusSort("signal"), cell: p => vcell(p.signal) },
+  { key: "imessage", label: "iMessage", sort: statusSort("imessage"), cell: p => vcell(p.imessage) },
+  { key: "maps", label: "Maps / transit", sort: statusSort("maps"), cell: p => vcell(p.maps) },
+  { key: "music", label: "Music player", sort: statusSort("music"), cell: p => vcell(p.music) },
+  { key: "bt", label: "BT audio", sort: statusSort("bt"), cell: p => vcell(p.bt) },
+  { key: "jack", label: "3.5mm jack", sort: statusSort("jack"), cell: p => vcell(p.jack) },
+  { key: "camera", label: "Camera", sort: numSort("camera"), cell: p => Array.isArray(p.camera) ? vcell(p.camera) : `<span class="num">${p.camera === 0 ? "None" : p.camera + " MP"}</span>${p.cameraText ? `<span class="note">${p.cameraText}</span>` : ""}` },
+  { key: "sensor", label: "Sensor size", sort: p => p.sensor ? 1 / p.sensor : (p.sensor === 0 ? 0 : -1), cell: p => {
+      if (p.sensor === 0) return `<span class="v n">No camera</span>`;
+      if (!p.sensor) return `<span class="v u">Not published</span>`;
+      const t = `1/${p.sensor}″`;
+      if (p.sensorEst) return `<span class="num est">~${t}</span><span class="estlbl">Estimated</span><span class="note">${p.sensorEst}</span>`;
+      return `<span class="num">${t}</span>${p.sensorNote ? `<span class="note">${p.sensorNote}</span>` : ""}`;
+    } },
+  { key: "browser", label: "Web browser", sort: p => Array.isArray(p.browser) ? -STATUS_RANK[p.browser[0]] : 0, cell: p => vcell(p.browser, true) },
+  { key: "appstore", label: "App store", sort: p => Array.isArray(p.appstore) ? -STATUS_RANK[p.appstore[0]] : 0, cell: p => vcell(p.appstore, true) },
+  { key: "social", label: "Social blocked", sort: statusSort("social"), cell: p => vcell(p.social) }
+];
+
+const SIL = {
+  flip: '<svg viewBox="0 0 30 46" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8.5" y="1.5" width="13" height="20" rx="3"/><rect x="11" y="4.5" width="8" height="11" rx="1"/><path d="M12 21.5v3M18 21.5v3"/><rect x="8.5" y="24.5" width="13" height="20" rx="3"/><path d="M11.5 29.5h7M11.5 33h7M11.5 36.5h7M11.5 40h7"/></svg>',
+  bar: '<svg viewBox="0 0 30 46" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="20" height="42" rx="5"/><rect x="8" y="6" width="14" height="13" rx="1"/><path d="M10 25h10M10 29h10M10 33h10M10 37h10"/></svg>',
+  touch: '<svg viewBox="0 0 30 46" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="22" height="42" rx="5"/><rect x="7" y="6" width="16" height="32" rx="1.5"/><circle cx="15" cy="41" r="1"/></svg>',
+  eink: '<svg viewBox="0 0 30 46" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="22" height="42" rx="5"/><rect x="7" y="6" width="16" height="32" rx="1.5" stroke-dasharray="2 2"/></svg>',
+  qwerty: '<svg viewBox="0 0 30 46" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="2" width="24" height="42" rx="5"/><rect x="6" y="5" width="18" height="20" rx="1"/><path d="M7 30h16M7 34h16M7 38h16"/></svg>'
+};
+const PHOTOS = {}; // filled with uploaded image URLs when available
+const thumb = p => `<span class="thumb" style="color:var(--muted)">${PHOTOS[p.id] ? `<img src="${PHOTOS[p.id]}" alt="${p.name}" loading="lazy">` : SIL[p.type]}</span>`;
+
+const store = {
+  get(k, d) { try { const x = localStorage.getItem("dps2:" + k); return x ? JSON.parse(x) : d; } catch (e) { return d; } },
+  set(k, x) { try { localStorage.setItem("dps2:" + k, JSON.stringify(x)); } catch (e) {} }
+};
+const tags = store.get("tags", {}), notes = store.get("notes", {});
+let sortKey = store.get("sortKey", "standby"), sortDir = store.get("sortDir", -1);
+let selected = store.get("selected2", null);
+const TAGS = [["", "No tag"], ["consider", "Considering"], ["top", "Top pick"], ["out", "Ruled out"]];
+const TAGLABEL = { consider: "Considering", top: "Top pick", out: "Ruled out" };
+const $ = id => document.getElementById(id);
+
+/* Filtering */
+const NUMERIC = new Set(["price", "mah", "standby", "talk", "camera"]);
+const kindOf = c => NUMERIC.has(c.key) ? "num" : (c.key !== "name" && PHONES.some(p => Array.isArray(p[c.key])) && !c.str) ? "status" : "text";
+const plain = html => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().toLowerCase();
+const cellText = (c, p) => c.key === "name" ? p.name.toLowerCase() : plain(c.cell(p));
+let filters = store.get("filters", {});
+const qAll = "";
+function numMatch(expr, v) {
+  expr = expr.replace(/[$,\s]/g, "");
+  if (!expr) return true;
+  if (typeof v !== "number") return false;
+  let m;
+  if ((m = expr.match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/))) return v >= +m[1] && v <= +m[2];
+  if ((m = expr.match(/^(>=|<=|>|<|=)?(\d+(?:\.\d+)?)$/))) {
+    const x = +m[2];
+    return { ">=": v >= x, "<=": v <= x, ">": v > x, "<": v < x, "=": v === x }[m[1] || ">="];
+  }
+  return true;
+}
+function passes(p) {
+  if (qAll) {
+    const hay = COLS.map(c => cellText(c, p)).join(" ") + " " + plain(p.verdict);
+    if (!qAll.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
+  }
+  for (const c of COLS) {
+    const f = filters[c.key];
+    if (!f) continue;
+    const k = kindOf(c);
+    if (k === "num" && !numMatch(f, p[c.key])) return false;
+    if (k === "status") {
+      const s = Array.isArray(p[c.key]) ? p[c.key][0] : "u";
+      if (f === "yp" ? !(s === "y" || s === "p") : (f === "u" ? !(s === "u" || s === "q") : s !== f)) return false;
+    }
+    if (k === "text" && !f.toLowerCase().split(/\s+/).filter(Boolean).every(w => cellText(c, p).includes(w))) return false;
+  }
+  return true;
+}
+function renderFilters() {
+  $("fhead").innerHTML = VIS().map(c => {
+    const k = kindOf(c), v = filters[c.key] || "", id = "f-" + c.key, cls = v ? "active" : "";
+    let ctl;
+    if (k === "status") {
+      ctl = `<select id="${id}" data-f="${c.key}" class="${cls}" aria-label="Filter ${c.label}">
+        <option value="">Any</option><option value="y"${v === "y" ? " selected" : ""}>Yes</option><option value="yp"${v === "yp" ? " selected" : ""}>Yes or partly</option><option value="p"${v === "p" ? " selected" : ""}>Partly</option><option value="n"${v === "n" ? " selected" : ""}>No</option><option value="u"${v === "u" ? " selected" : ""}>Not found</option></select>`;
+    } else if (k === "num") {
+      ctl = `<input id="${id}" data-f="${c.key}" class="${cls}" value="${v.replace(/"/g, "&quot;")}" placeholder="e.g. >200" aria-label="Filter ${c.label} (>, <, or a-b)">`;
+    } else {
+      ctl = `<input id="${id}" data-f="${c.key}" class="${cls}" value="${v.replace(/"/g, "&quot;")}" placeholder="contains…" aria-label="Filter ${c.label}">`;
+    }
+    return `<th class="${c.sticky ? "sticky" : ""} ${c.g ? "g" : ""}">${ctl}</th>`;
+  }).join("");
+}
+function updateClear() {
+  $("clear-filters").hidden = !qAll && !Object.values(filters).some(Boolean);
+}
+
+function sorted() {
+  const col = COLS.find(c => c.key === sortKey) || COLS[10];
+  return PHONES.filter(passes).sort((a, b) => {
+    const A = col.sort(a), B = col.sort(b);
+    if (col.str) {
+      if (A === "~" && B !== "~") return 1; if (B === "~" && A !== "~") return -1;
+      return A.localeCompare(B) * sortDir;
+    }
+    if (A === -1 && B !== -1) return 1; if (B === -1 && A !== -1) return -1;
+    return (A - B) * sortDir || a.name.localeCompare(b.name);
+  });
+}
+let visible = new Set(store.get("visibleCols3", DEFAULT_VISIBLE));
+function VIS() {
+  const cols = COLS.filter(c => c.sticky || visible.has(c.key));
+  let prev = null;
+  return cols.map(c => { const g = GROUP_OF[c.key]; const first = g !== prev && !c.sticky; prev = g; return Object.assign({}, c, { g: first && g !== "" }); });
+}
+function renderHead() {
+  const cols = VIS();
+  const runs = [];
+  cols.forEach(c => { const g = GROUP_OF[c.key]; if (runs.length && runs[runs.length - 1][0] === g) runs[runs.length - 1][1]++; else runs.push([g, 1]); });
+  $("ghead").innerHTML = runs.map(([l, n], i) => `<th colspan="${n}" class="${i === 0 ? "sticky" : (l ? "g" : "")}" ${i === 0 ? 'style="border-right:0"' : ""}>${l}</th>`).join("");
+  $("thead").innerHTML = cols.map(c => `<th scope="col" class="${c.sticky ? "sticky" : ""} ${c.g ? "g" : ""}"><button class="sort" data-k="${c.key}" aria-pressed="${sortKey === c.key}">${c.label}${sortKey === c.key ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("");
+}
+function renderColPicker() {
+  $("colpanel").innerHTML = `
+    <div class="colpanel-actions">
+      <button type="button" class="clear" data-cols="default">Most relevant</button>
+      <button type="button" class="clear" data-cols="all">Show all</button>
+      <button type="button" class="clear" data-cols="none">Hide all</button>
+    </div>
+    <div class="colgroups">${GROUP_KEYS.map(([g, ks]) => `
+      <fieldset><legend>${g || "Basics"}</legend>${ks.filter(k => k !== "name").map(k => {
+        const c = COLS.find(x => x.key === k); if (!c) return "";
+        return `<label for="col-${k}"><input type="checkbox" id="col-${k}" data-col="${k}" ${visible.has(k) ? "checked" : ""}> ${c.label}</label>`;
+      }).join("")}</fieldset>`).join("")}</div>`;
+}
+function setVisible(next) {
+  visible = new Set(next);
+  for (const k of Object.keys(filters)) if (!visible.has(k) && k !== "name") delete filters[k];
+  store.set("visibleCols3", [...visible]); store.set("filters", filters);
+  renderColPicker(); renderHead(); renderFilters(); renderBody();
+}
+const tipEl = document.createElement("div");
+tipEl.id = "tip"; tipEl.setAttribute("role", "tooltip"); tipEl.hidden = true;
+document.body.appendChild(tipEl);
+function tipify(root) {
+  root.querySelectorAll("td").forEach(td => {
+    const ns = [...td.querySelectorAll(".note")];
+    if (!ns.length) return;
+    const t = ns.map(n => n.textContent.trim()).filter(Boolean).join(" · ");
+    ns.forEach(n => n.remove());
+    if (t) { td.dataset.tip = t; td.classList.add("has-tip"); }
+  });
+}
+function showTip(td) {
+  tipEl.textContent = td.dataset.tip; tipEl.hidden = false;
+  const r = td.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  const x = Math.max(8, Math.min(r.left + 6, innerWidth - w - 8));
+  let y = r.bottom - 4; if (y + h > innerHeight - 8) y = r.top - h + 4;
+  tipEl.style.left = x + "px"; tipEl.style.top = Math.max(8, y) + "px";
+}
+document.addEventListener("mouseover", e => { const td = e.target.closest && e.target.closest("td.has-tip"); if (td) showTip(td); else tipEl.hidden = true; });
+document.addEventListener("scroll", () => { tipEl.hidden = true; }, true);
+function renderBody() {
+  const list = sorted();
+  $("count").textContent = `${list.length} of ${PHONES.length} phones · sorted by ${COLS.find(c => c.key === sortKey).label}`;
+  updateClear();
+  const cols = VIS();
+  $("tbody").innerHTML = list.map(p => {
+    const tg = tags[p.id];
+    return `<tr data-id="${p.id}" class="${p.id === selected ? "sel" : ""}">
+      <th scope="row" class="sticky"><div class="phcell">${thumb(p)}<div><a class="ph" href="${PRODUCT[p.id]}" target="_blank" rel="noopener">${p.name}</a><div><button class="more" data-id="${p.id}">Details</button></div>${tg ? `<div><span class="tag ${tg}">${TAGLABEL[tg]}</span></div>` : ""}</div></div></th>
+      ${cols.slice(1).map(c => `<td class="${c.g ? "g" : ""}">${c.cell(p)}</td>`).join("")}
+    </tr>`;
+  }).join("") || `<tr><td colspan="${cols.length}" style="padding:20px;color:var(--muted)">No phones match these filters.</td></tr>`;
+  tipify($("tbody"));
+}
+function renderSheet() {
+  const p = PHONES.find(x => x.id === selected);
+  $("split").classList.toggle("open", !!p);
+  $("sheet").hidden = !p;
+  if (!p) { $("sheet").innerHTML = ""; return; }
+  const tg = tags[p.id] || "";
+  $("sheet").innerHTML = `
+    <div class="sheet-main">
+      <div class="sheet-top">${thumb(p)}<div><div class="eyebrow">${p.typeLabel} · ${p.status}</div><h3><a class="ph" href="${PRODUCT[p.id]}" target="_blank" rel="noopener">${p.name}</a></h3><div class="sub">${p.priceText}</div></div><button class="close" id="close-sheet" aria-label="Close details">×</button></div>
+      <p class="verdict">${p.verdict}</p>
+      <div>
+        <span class="side-h">Make sure HD calling is on</span>
+        <ol class="steps">${p.hdSteps.map(s => `<li>${s}</li>`).join("")}</ol>
+      </div>
+      <div>
+        <span class="side-h">Sources</span>
+        <ul class="sources">${p.sources.map(([l, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${l}</a></li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="sheet-side">
+      <div>
+        <span class="side-h">Your status</span>
+        <div class="seg" role="group" aria-label="Your status for ${p.name}">${TAGS.map(([v, l]) => `<button type="button" data-tag="${v}" aria-pressed="${tg === v}">${l}</button>`).join("")}</div>
+      </div>
+      <div>
+        <label class="side-h" for="note-${p.id}">Your notes</label>
+        <textarea id="note-${p.id}" placeholder="Carrier checks, questions, prices you've seen…"></textarea>
+        <p class="small">Saved in this browser only.</p>
+      </div>
+    </div>`;
+  const ta = $("note-" + p.id);
+  ta.value = notes[p.id] || "";
+  ta.addEventListener("input", () => { notes[p.id] = ta.value; store.set("notes", notes); });
+}
+
+/* Lockdown table */
+const LOCK = [
+  { m: "Disable the browser in Settings", plat: "Android", how: "Settings > Apps > your browser > Disable", undo: "Settings, in seconds", r: 1, rt: "Very low", eff: "1 minute", cost: "Free", gotcha: "Removes temptation, not access." },
+  { m: "NFC blocker (Brick)", plat: "iPhone, Android", how: "Tap a physical NFC tag to block chosen apps", undo: "Tap the tag; 5 emergency unblocks", r: 2, rt: "Low", eff: "Minutes", cost: "~$60", gotcha: "On Android, reviewers saw blocked apps briefly open." },
+  { m: "Screen Time, passcode held by someone else", plat: "iPhone", how: "See the Screen Time guide above", undo: "Whoever holds the passcode", r: 3, rt: "Medium", eff: "15 minutes", cost: "Free", gotcha: "App updates need the passcode holder." },
+  { m: "Remove the browser over ADB", plat: "Android", how: "adb shell pm uninstall --user 0 <browser package>", undo: "adb shell cmd package install-existing <package>", r: 3, rt: "Medium", eff: "15 minutes", cost: "Free", gotcha: "App installs stay open, so another browser is one download away." },
+  { m: "Device-owner app (OwnDroid)", plat: "Android", how: "See the Android guide above", undo: "ADB from a computer", r: 4, rt: "High", eff: "About an hour", cost: "Free (open source)", gotcha: "Blocking installs also blocks app updates." },
+  { m: "Supervised iPhone with a locked profile", plat: "iPhone", how: "See the supervision guide above", undo: "From that computer, or erase the phone", r: 4, rt: "High", eff: "About an hour; erases the phone", cost: "Free with a Mac; iMazing license on Windows", gotcha: "App updates need the computer." },
+  { m: "Custom Android build without a browser", plat: "Android (Pixel)", how: "Build an open-source Android from source without its browser, sign it with your own keys and relock the bootloader", undo: "Flash a new build, or unlock the bootloader (wipes the phone)", r: 5, rt: "Very high", eff: "Days, then a rebuild each month", cost: "Free; needs a 32 GB RAM build machine", gotcha: "You're responsible for every security update." },
+  { m: "Commercial lockdown OS (Balance OS, Wisephone)", plat: "Samsung Android", how: "Subscription OS on supported Samsung phones", undo: "Vendor-controlled", r: 4, rt: "High", eff: "Minutes", cost: "€79/yr or $14.99/mo", gotcha: "Balance OS leaves the Play Store underneath." }
+];
+const LCOLS = [
+  { k: "m", l: "Method", s: r => r.m.toLowerCase(), str: true, c: r => `<strong>${r.m}</strong><span class="note">${r.how.replace(/</g, "&lt;")}</span>` },
+  { k: "plat", l: "Platform", s: r => r.plat.toLowerCase(), str: true, c: r => text(r.plat) },
+  { k: "r", l: "Tamper resistance", s: r => r.r, c: r => `<span class="num">${r.rt}</span>` },
+  { k: "eff", l: "Setup effort", s: r => r.eff.toLowerCase(), str: true, c: r => text(r.eff) },
+  { k: "cost", l: "Cost", s: r => r.cost.toLowerCase(), str: true, c: r => text(r.cost) },
+  { k: "undo", l: "How you'd undo it", s: r => r.undo.toLowerCase(), str: true, c: r => text(r.undo.replace(/</g, "&lt;")) },
+  { k: "gotcha", l: "Catch", s: r => r.gotcha.toLowerCase(), str: true, c: r => text(r.gotcha) }
+];
+let lKey = "r", lDir = 1;
+function renderLock() {
+  $("lhead").innerHTML = LCOLS.map(c => `<th scope="col"><button class="sort" data-lk="${c.k}" aria-pressed="${lKey === c.k}">${c.l}${lKey === c.k ? (lDir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("");
+  const col = LCOLS.find(c => c.k === lKey);
+  const rows = [...LOCK].sort((a, b) => col.str ? col.s(a).localeCompare(col.s(b)) * lDir : (col.s(a) - col.s(b)) * lDir);
+  $("lbody").innerHTML = rows.map(r => `<tr style="cursor:default">${LCOLS.map(c => `<td>${c.c(r)}</td>`).join("")}</tr>`).join("");
+  tipify($("lbody"));
+}
+
+document.querySelector("#thead").addEventListener("click", e => {
+  const b = e.target.closest("button.sort"); if (!b) return;
+  const k = b.dataset.k, col = COLS.find(c => c.key === k);
+  if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = col.str ? 1 : -1; }
+  store.set("sortKey", sortKey); store.set("sortDir", sortDir);
+  renderHead(); renderBody();
+  document.querySelector(`button.sort[data-k="${k}"]`).focus();
+});
+$("tbody").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const tr = e.target.closest("tr[data-id]"); if (!tr) return;
+  selected = tr.dataset.id; store.set("selected2", selected);
+  renderBody(); renderSheet();
+  if (window.matchMedia("(max-width: 1000px)").matches) $("sheet").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("sheet").addEventListener("click", e => {
+  if (e.target.closest("#close-sheet")) {
+    selected = null; store.set("selected2", null);
+    renderBody(); renderSheet(); return;
+  }
+  const b = e.target.closest("[data-tag]"); if (!b) return;
+  if (b.dataset.tag) tags[selected] = b.dataset.tag; else delete tags[selected];
+  store.set("tags", tags); renderBody(); renderSheet();
+});
+document.querySelector("#lhead").addEventListener("click", e => {
+  const b = e.target.closest("button.sort"); if (!b) return;
+  const k = b.dataset.lk, col = LCOLS.find(c => c.k === k);
+  if (lKey === k) lDir = -lDir; else { lKey = k; lDir = 1; }
+  renderLock();
+  document.querySelector(`button.sort[data-lk="${k}"]`).focus();
+});
+
+const onFilter = e => {
+  const el = e.target.closest("[data-f]"); if (!el) return;
+  const k = el.dataset.f;
+  if (el.value) filters[k] = el.value; else delete filters[k];
+  el.classList.toggle("active", !!el.value);
+  store.set("filters", filters); renderBody();
+};
+$("fhead").addEventListener("input", onFilter);
+$("fhead").addEventListener("change", onFilter);
+$("clear-filters").addEventListener("click", () => {
+  filters = {};
+  store.set("filters", filters);
+  renderFilters(); renderBody();
+});
+
+$("col-toggle").addEventListener("click", e => {
+  const open = $("colpanel").hidden;
+  $("colpanel").hidden = !open;
+  e.currentTarget.setAttribute("aria-expanded", String(open));
+});
+$("colpanel").addEventListener("change", e => {
+  const cb = e.target.closest("[data-col]"); if (!cb) return;
+  const next = new Set(visible);
+  cb.checked ? next.add(cb.dataset.col) : next.delete(cb.dataset.col);
+  setVisible(next);
+  $("col-" + cb.dataset.col).focus();
+});
+$("colpanel").addEventListener("click", e => {
+  const b = e.target.closest("[data-cols]"); if (!b) return;
+  const all = COLS.filter(c => !c.sticky).map(c => c.key);
+  setVisible(b.dataset.cols === "all" ? all : b.dataset.cols === "none" ? [] : DEFAULT_VISIBLE);
+});
+
+renderColPicker(); renderHead(); renderFilters(); renderBody(); renderSheet(); renderLock();
+</script>
+</body>
+</html>
